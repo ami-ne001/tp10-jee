@@ -92,6 +92,14 @@
                                    message="Voulez-vous vraiment supprimer cet article ?"
                                    icon="pi pi-exclamation-triangle"/>
                     </p:commandButton>
+
+                    <!-- EDIT BUTTON -->
+                    <p:commandButton value="Modifier"
+                                     icon="pi pi-pencil"
+                                     styleClass="ui-button-warning"
+                                     actionListener="#{produitBean.prepareEdit(a)}"
+                                     update=":editForm"
+                                     oncomplete="PF('editDlg').show()"/>
                 </p:column>
             </p:dataTable>
             <h:outputText value="No articles yet. Please add one."
@@ -132,6 +140,28 @@
                                  update=":form"
                                  oncomplete="PF('dlg').hide()"/>
             </p:panelGrid>
+        </h:form>
+    </p:dialog>
+
+    <p:dialog header="Modifier Produit"
+              widgetVar="editDlg"
+              modal="true"
+              closable="true">
+
+        <h:form id="editForm">
+            <p:panelGrid columns="2" style="width:100%">
+                <h:outputLabel value="Nom"/>
+                <p:inputText value="#{produitBean.selected.name}" required="true"/>
+
+                <h:outputLabel value="Prix"/>
+                <p:inputText value="#{produitBean.selected.price}" required="true"/>
+            </p:panelGrid>
+            <br/>
+            <p:commandButton value="Modifier"
+                             icon="pi pi-check"
+                             action="#{produitBean.update}"
+                             update=":form"
+                             oncomplete="PF('editDlg').hide()"/>
         </h:form>
     </p:dialog>
     <!--FOOTER -->

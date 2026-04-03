@@ -53,6 +53,20 @@ public class ProduitBean implements Serializable {
                 new FacesMessage(FacesMessage.SEVERITY_ERROR, "Supprimé", "Article supprimé !"));
     }
 
+    public void prepareEdit(Produit produit) {
+        this.selected = produit;
+    }
+
+    // Edit existing product
+    public void update() {
+        service.updateProduit(selected);
+
+        FacesContext.getCurrentInstance().addMessage(null,
+                new FacesMessage(FacesMessage.SEVERITY_INFO,
+                        "Succès",
+                        "Article modifié !"));
+    }
+
     public ProduitService getService() {
         return service;
     }

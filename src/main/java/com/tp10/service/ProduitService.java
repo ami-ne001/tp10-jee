@@ -30,4 +30,19 @@ public class ProduitService {
             throw new RuntimeException("Produit introuvable");
         }
     }
+
+    public Produit getProduitById(Long id) {
+        if (id == null) {
+            throw new RuntimeException("ID invalide");
+        }
+        return produitDAO.getById(id);
+    }
+
+    public void updateProduit(Produit produit) {
+        if (produit == null || produit.getId() == null) {
+            throw new RuntimeException("Produit invalide");
+        }
+
+        produitDAO.update(produit);
+    }
 }
